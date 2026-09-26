@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenneth Hui | My work</title>
+<meta name="description" content="Kenneth Hui, Product Engineer and Digital Brand Strategist in Vancouver. Ivanta, Synapses and Nexora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<style>
+:root{--bg:#050505;--fg:#f3efe6;--mute:#8c877c;--line:rgba(255,255,255,.1);--gold:#d2b48c}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--fg);font-family:"Instrument Sans",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+.top{position:fixed;inset:0 0 auto;z-index:40;display:flex;justify-content:space-between;padding:18px 22px;mix-blend-mode:difference}
+.top .mark{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.top nav{display:flex;gap:16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.top nav a{opacity:.65}.top nav a:hover{opacity:1}
+.warn{background:#1a1208;border-bottom:1px solid #5a3d12;color:#e6c48a;padding:10px 22px;font-size:12px;position:sticky;top:0;z-index:45}
+.warn code{color:#fff}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px 48px;position:relative}
+.hero-bg{position:absolute;inset:0}.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.38}
+.hero-bg .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.2),rgba(5,5,5,.94))}
+.hero-copy{position:relative;z-index:1;max-width:920px}
+.kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.hero h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(42px,8vw,96px);line-height:.92;letter-spacing:-.03em}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{margin-top:16px;color:var(--mute);max-width:34ch;font-size:16px;line-height:1.5}
+
+/* FULLSCREEN DECK — peek stack at bottom, flip one at a time */
+.flip-sec{position:relative;border-top:1px solid var(--line);background:#000}
+.flip-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.flip-stage{position:absolute;inset:0}
+.flip-card{position:absolute;inset:0;pointer-events:none}
+.flip-face{position:absolute;inset:0;overflow:hidden;background:#000;transform-origin:50% 100%;will-change:transform,opacity,box-shadow;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.flip-face img{width:100%;height:100%;object-fit:cover;display:block}
+.flip-meta{position:absolute;left:0;right:0;bottom:0;padding:28px 28px 36px;background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.75) 55%,rgba(0,0,0,.92) 100%)}
+.flip-meta span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.flip-meta h3{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(32px,5vw,56px);font-weight:400;margin:6px 0 4px;letter-spacing:-.02em}
+.flip-meta p{color:var(--mute);font-size:14px}
+.flip-progress{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:7px;z-index:50}
+.flip-progress i{width:22px;height:2px;background:rgba(255,255,255,.22);display:block}
+.flip-progress i.on{background:var(--gold)}
+.flip-hint{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:50;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.flip-spacer{height:calc(100vh * 6)}
+
+.sec{border-top:1px solid var(--line);padding:72px 22px}
+.sec h2{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(32px,4.5vw,52px);font-weight:400;line-height:.95;margin:8px 0 12px}
+.role{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.mute{color:var(--mute);line-height:1.5;max-width:42ch}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.links a{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:9px 12px;border:1px solid var(--line);border-radius:999px}
+.links a:hover{border-color:var(--gold);color:var(--gold)}
+
+.embed{max-width:1200px;margin:18px auto 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0a0a0a}
+.embed-bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.embed-bar a{color:var(--gold)}
+.embed-frame{height:min(72vh,760px);position:relative;background:#000}
+.embed-frame iframe{width:100%;height:100%;border:0;display:block}
+.embed-fallback{display:none;padding:28px;color:var(--mute)}
+.embed.is-dead .embed-frame{display:none}
+.embed.is-dead .embed-fallback{display:block}
+
+.nx-home{max-width:1200px;margin:0 auto 18px}
+.nx-home img{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+.carousel{max-width:1200px;margin:0 auto}
+.car-frame{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:#000;min-height:280px}
+.car-slide{display:none}
+.car-slide.is-on{display:block;position:relative}
+.car-slide img{width:100%;height:auto;display:block}
+.car-slide figcaption{position:absolute;left:12px;bottom:12px;padding:7px 9px;background:rgba(0,0,0,.55);border-radius:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.car-nav{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px}
+.car-btn{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:#101010;color:var(--fg);font-size:20px;cursor:pointer}
+.car-dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;flex:1}
+.car-dot{width:7px;height:7px;border-radius:99px;border:0;background:rgba(255,255,255,.2);cursor:pointer}
+.car-dot.is-on{background:var(--gold)}
+
+.yt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:1200px}
+.yt-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
+.yt{position:relative;padding-top:56.25%;background:#111}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-card p{padding:10px 12px;font-size:12px;color:var(--mute)}
+.app-shot{max-width:1200px;margin:0 auto 14px}
+.app-shot img{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+
+@media(max-width:800px){.yt-grid{grid-template-columns:1fr}.top nav{display:none}}
+
+
+
+/* EDITORIAL CASE LAYOUT — refs: Rocca (text column + full media), Nikita (asymmetric grid WITH gaps) */
+.chapter{border-top:1px solid var(--line);position:relative}
+.chapter-intro{padding:clamp(64px,10vh,120px) clamp(24px,6vw,96px) clamp(40px,6vh,72px);max-width:920px}
+.chapter-intro h2{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(40px,6vw,72px);font-weight:400;line-height:.95;letter-spacing:-.03em;margin:10px 0 16px}
+.chapter-intro .mute{color:var(--mute);font-size:clamp(15px,1.4vw,18px);line-height:1.55;max-width:38ch}
+.chapter-meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:28px;font-size:12px;letter-spacing:.08em}
+.chapter-meta b{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;font-weight:600}
+.chapter-meta span{color:var(--mute)}
+.bleed{width:100%;display:block;border:0}
+.bleed img{width:100%;height:auto;max-height:92vh;object-fit:cover;display:block}
+.gallery{padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(16px,2vw,28px);align-items:stretch}
+.gallery .feature{grid-row:span 2;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative;min-height:min(70vh,640px)}
+.gallery .tile{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative;min-height:min(34vh,300px)}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.gallery .tag{position:absolute;left:14px;bottom:14px;padding:8px 10px;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);border-radius:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.gallery.three{grid-template-columns:1fr 1fr 1fr;gap:clamp(16px,2vw,28px)}
+.gallery.three .tile{min-height:min(42vh,380px);grid-row:auto}
+.live-pair{padding:0 clamp(28px,4vw,48px) clamp(28px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px)}
+.live-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000;display:flex;flex-direction:column;min-height:min(62vh,620px)}
+.live-card .bar{padding:12px 14px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.live-card .bar a{color:var(--gold)}
+.live-card iframe{flex:1;width:100%;border:0;min-height:420px;background:#0a0a0a}
+.film-pad{padding:0 clamp(28px,4vw,48px) clamp(48px,6vw,80px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px)}
+.film-pad .yt-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000}
+.film-pad .yt{position:relative;padding-top:56.25%}
+.film-pad .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.film-pad .yt-card p{padding:12px 14px;font-size:13px;color:var(--mute)}
+.nx-home-pad{padding:0 clamp(28px,4vw,48px) clamp(16px,2vw,28px)}
+.nx-home-pad img{width:100%;border-radius:16px;border:1px solid var(--line);display:block}
+.carousel.pad{padding:0 clamp(28px,4vw,48px) clamp(28px,4vw,48px);max-width:none;margin:0}
+.carousel.pad .car-frame{border-radius:16px;border:1px solid var(--line);overflow:hidden;min-height:0}
+.carousel.pad .car-slide img{width:100%;height:min(68vh,720px);object-fit:cover}
+.carousel.pad .car-nav{margin-top:14px}
+.full-embed{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:#000;border-top:1px solid var(--line);margin-top:8px}
+.full-embed .bar{padding:12px 18px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.full-embed .bar a{color:var(--gold)}
+.full-embed iframe{flex:1;width:100%;border:0;min-height:calc(100vh - 48px);background:#0c1115}
+@media(max-width:900px){
+  .gallery,.gallery.three,.live-pair,.film-pad{grid-template-columns:1fr}
+  .gallery .feature{grid-row:auto;min-height:50vh}
+}
+
+
+.vid-pad{padding:0 clamp(28px,4vw,48px) clamp(48px,6vw,80px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px)}
+.vid-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000}
+.vid-card video{width:100%;height:auto;display:block;background:#000;aspect-ratio:16/9;object-fit:cover}
+.vid-card p{padding:12px 14px;font-size:13px;color:var(--mute)}
+.vid-card.feature{grid-column:1/-1}
+.full-embed{position:relative;width:100%;margin:8px 0 0;min-height:100vh;min-height:100svh;height:100vh;height:100svh;display:flex;flex-direction:column;background:#000;border-top:1px solid var(--line)}
+.full-embed .bar{flex:0 0 auto;padding:10px 18px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;gap:10px;background:#050505}
+.full-embed .bar a{color:var(--gold)}
+.full-embed iframe{flex:1 1 auto;width:100%;height:100%;border:0;min-height:0;background:#0c1115;display:block}
+@media(max-width:900px){.vid-pad{grid-template-columns:1fr}.vid-card.feature{grid-column:auto}}
+
+.close{border-top:1px solid var(--line);padding:clamp(64px,10vh,120px) clamp(24px,6vw,96px)}
+.close h2{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(40px,6vw,72px);font-weight:400;line-height:.95;letter-spacing:-.03em;margin:10px 0 16px}
+.close p{color:var(--mute);font-size:clamp(15px,1.4vw,18px);line-height:1.55;max-width:42ch}
+.close .sign{margin-top:48px;font-size:12px;letter-spacing:.08em}
+.chapter-intro .mute + .mute{margin-top:10px}
+
+img{max-width:100%}
+.yt-play{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;border:0;background:#000;cursor:pointer;display:block;overflow:hidden}
+.yt-play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease,opacity .3s ease;opacity:.92}
+.yt-play:hover img,.yt-play:focus-visible img{transform:scale(1.03);opacity:1}
+.yt-play .yt-btn{position:absolute;left:50%;top:50%;width:68px;height:48px;transform:translate(-50%,-50%);transition:transform .2s ease}
+.yt-play:hover .yt-btn,.yt-play:focus-visible .yt-btn{transform:translate(-50%,-50%) scale(1.08)}
+.yt-play .yt-btn path.bg{fill:#212121;fill-opacity:.85;transition:fill .2s ease,fill-opacity .2s ease}
+.yt-play:hover .yt-btn path.bg,.yt-play:focus-visible .yt-btn path.bg{fill:#f00;fill-opacity:1}
+.yt-play:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="mark">Kenneth Hui</div>
+  <nav>
+    <a href="#flip">Selected</a>
+    <a href="#ivanta">Ivanta</a>
+    <a href="#synapses">Synapses</a>
+    <a href="#nexora">Nexora</a>
+    <a href="#ask">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"><img src="assets/ivanta/departure.webp" alt=""><div class="veil"></div></div>
+  <div class="hero-copy">
+    <p class="kicker">Kenneth Hui · Vancouver</p>
+    <h1>My work.<br>Games, product,<br><em>and launch craft.</em></h1>
+    <p class="hero-sub">Product Engineer &amp; Digital Brand Strategist. Ivanta, Synapses and Nexora are projects I built. Scroll to flip through them.</p>
+  </div>
+</section>
+
+<section class="flip-sec" id="flip">
+  <div class="flip-pin">
+    <div class="flip-stage" id="flipStage">
+    <article class="flip-card" data-i="0">
+      <div class="flip-face">
+        <img src="assets/ivanta/departure.webp" alt="Ivanta">
+        <div class="flip-meta"><span>01</span><h3>Ivanta</h3><p>Game world · Unreal Engine</p></div>
+      </div>
+    </article>
+    <article class="flip-card" data-i="1">
+      <div class="flip-face">
+        <img src="assets/ivanta/host.webp" alt="Astral Host">
+        <div class="flip-meta"><span>01</span><h3>Astral Host</h3><p>Key art</p></div>
+      </div>
+    </article>
+    <article class="flip-card" data-i="2">
+      <div class="flip-face">
+        <img src="assets/ivanta/homeworld.webp" alt="Homeworld">
+        <div class="flip-meta"><span>01</span><h3>Homeworld</h3><p>City concept</p></div>
+      </div>
+    </article>
+    <article class="flip-card" data-i="3">
+      <div class="flip-face">
+        <img src="assets/nexora/index.webp" alt="Nexora Home">
+        <div class="flip-meta"><span>02</span><h3>Nexora Home</h3><p>Ecommerce</p></div>
+      </div>
+    </article>
+    <article class="flip-card" data-i="4">
+      <div class="flip-face">
+        <img src="assets/nexora/wearables.webp" alt="Wearables">
+        <div class="flip-meta"><span>02</span><h3>Wearables</h3><p>Scroll animation</p></div>
+      </div>
+    </article>
+    <article class="flip-card" data-i="5">
+      <div class="flip-face">
+        <img src="assets/ivanta/flight-deck.webp" alt="Flight deck">
+        <div class="flip-meta"><span>01</span><h3>Flight deck</h3><p>In development</p></div>
+      </div>
+    </article></div>
+    <div class="flip-progress" id="flipProg"></div>
+  </div>
+  <div class="flip-spacer" aria-hidden="true"></div>
+</section>
+<section class="chapter" id="ivanta">
+  <div class="chapter-intro">
+    <p class="role">01 · Ivanta</p>
+    <h2>Ivanta, a game I’m building in Unreal Engine.</h2>
+    <p class="mute">Building an MMORPG in Unreal Engine with real action combat and no auto targeting.</p>
+    <p class="mute">Built a high fantasy world with its own lore, travel between planets and a player run economy.</p>
+    <p class="mute">Made the game’s website and brand to build a player community ahead of launch.</p>
+    <div class="chapter-meta">
+      <div><b>Role</b><span>Design, direction and build</span></div>
+      <div><b>Type</b><span>MMORPG and launch site</span></div>
+      <div><b>Status</b><span>In development</span></div>
+    </div>
+    <div class="links" style="margin-top:22px">
+      <a href="https://edln1.github.io/IvantaLaunch/" target="_blank" rel="noopener">Visit the site</a>
+    </div>
+  </div>
+  <figure class="bleed"><img loading="lazy" decoding="async" src="assets/ivanta/departure.webp" alt="Ivanta departure"></figure>
+  <div class="gallery">
+    <div class="feature"><img loading="lazy" decoding="async" src="assets/ivanta/host.webp" alt="Astral Host"><div class="tag">Astral Host</div></div>
+    <div class="tile"><img loading="lazy" decoding="async" src="assets/ivanta/homeworld.webp" alt="Homeworld"><div class="tag">Homeworld</div></div>
+    <div class="tile"><img loading="lazy" decoding="async" src="assets/ivanta/flight-deck.webp" alt="Flight deck"><div class="tag">Flight deck</div></div>
+  </div>
+  <div class="gallery three">
+    <div class="tile"><img loading="lazy" decoding="async" src="assets/ivanta/street.webp" alt="Streets"><div class="tag">Streets</div></div>
+    <div class="tile"><img loading="lazy" decoding="async" src="assets/ivanta/orbit.webp" alt="Orbit"><div class="tag">Orbit</div></div>
+    <div class="tile"><img loading="lazy" decoding="async" src="assets/ivanta/spaceport.webp" alt="Spaceport"><div class="tag">Spaceport</div></div>
+  </div>
+  <div class="live-pair">
+    <div class="live-card" style="grid-column:1/-1;min-height:min(78vh,820px)">
+      <div class="bar"><span>edln1.github.io/IvantaLaunch</span><a href="https://edln1.github.io/IvantaLaunch/" target="_blank" rel="noopener">Open ↗</a></div>
+      <iframe title="Ivanta website" src="https://edln1.github.io/IvantaLaunch/" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="synapses">
+  <div class="chapter-intro">
+    <p class="role">02 · Synapses</p>
+    <h2>The app, the films, the brand system.</h2>
+    <p class="mute">Product UI, films and brand work from Synapses. Everything here comes from the live product and @synapseslabs.</p>
+    <div class="chapter-meta">
+      <div><b>Role</b><span>Product · brand · motion</span></div>
+      <div><b>Live</b><span>synapses.cloud</span></div>
+      <div><b>X</b><span>Brand still</span></div>
+    </div>
+    <div class="links" style="margin-top:22px">
+      <a href="https://synapses.cloud/" target="_blank" rel="noopener">App</a>
+      <a href="https://research.synapses.cloud/" target="_blank" rel="noopener">Research</a>
+      <a href="https://x.com/synapseslabs" target="_blank" rel="noopener">X</a>
+      <a href="https://www.youtube.com/@SynapsesLabs" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </div>
+  <figure class="bleed"><img loading="lazy" decoding="async" src="assets/synapses/companion-ui.webp" alt="Ava voice UI"></figure>
+  
+  <div class="gallery">
+    <div class="feature"><img loading="lazy" decoding="async" src="assets/synapses/companion-ui.webp" alt="Ava companion UI"><div class="tag">Ava · companion UI</div></div>
+    <div class="tile"><img loading="lazy" decoding="async" src="assets/synapses/inside-synapses.webp" alt="Inside Synapses"><div class="tag">Inside Synapses</div></div>
+    <div class="tile"><img loading="lazy" decoding="async" src="assets/synapses/invite.webp" alt="Invite"><div class="tag">Invite</div></div>
+  </div>
+  
+  <div class="vid-pad">
+    <article class="vid-card feature"><video src="assets/video/what-if.mp4" poster="assets/video/what-if-poster.webp" controls playsinline preload="none"></video><p>What if? From @synapseslabs</p></article>
+    <article class="vid-card"><video src="assets/video/between-conversations.mp4" poster="assets/video/between-conversations-poster.webp" controls playsinline preload="none"></video><p>Between conversations</p></article>
+    <article class="vid-card"><video src="assets/video/over-coffee.mp4" poster="assets/video/over-coffee-poster.webp" controls playsinline preload="none"></video><p>Over coffee</p></article>
+    <article class="vid-card"><video src="assets/video/ava-use-cases.mp4" poster="assets/video/ava-use-cases-poster.webp" controls playsinline preload="none"></video><p>Ava use cases</p></article>
+    <article class="vid-card"><video src="assets/video/ava-voice.mp4" poster="assets/video/ava-voice-poster.webp" controls playsinline preload="none"></video><p>Ava voice</p></article>
+  </div>
+  <div class="live-pair">
+    <div class="live-card">
+      <div class="bar"><span>synapses.cloud</span><a href="https://synapses.cloud/" target="_blank" rel="noopener">Open ↗</a></div>
+      <iframe title="Synapses app" src="https://synapses.cloud/" loading="lazy"></iframe>
+    </div>
+    <div class="live-card">
+      <div class="bar"><span>research.synapses.cloud</span><a href="https://research.synapses.cloud/" target="_blank" rel="noopener">Open ↗</a></div>
+      <iframe title="Research" src="https://research.synapses.cloud/" loading="lazy"></iframe>
+    </div>
+  </div>
+  <div class="film-pad">
+    <article class="yt-card"><div class="yt"><button type="button" class="yt-play" data-yt="xUEVbkPH3YY" data-title="This Place" aria-label="Play video: This Place"><img src="https://i.ytimg.com/vi/xUEVbkPH3YY/hqdefault.jpg" alt="" loading="lazy" decoding="async"><svg class="yt-btn" viewBox="0 0 68 48" aria-hidden="true"><path class="bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"/><path d="M45 24 27 14v20" fill="#fff"/></svg></button></div><p>This Place Doesn’t Exist. Yet.</p></article>
+    <article class="yt-card"><div class="yt"><button type="button" class="yt-play" data-yt="3ryDC0f4Azw" data-title="Ava" aria-label="Play video: Ava"><img src="https://i.ytimg.com/vi/3ryDC0f4Azw/hqdefault.jpg" alt="" loading="lazy" decoding="async"><svg class="yt-btn" viewBox="0 0 68 48" aria-hidden="true"><path class="bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"/><path d="M45 24 27 14v20" fill="#fff"/></svg></button></div><p>Introducing Synapses : 01 Ava</p></article>
+    <article class="yt-card"><div class="yt"><button type="button" class="yt-play" data-yt="Pg0aRDDfOUQ" data-title="Further" aria-label="Play video: Further"><img src="https://i.ytimg.com/vi/Pg0aRDDfOUQ/hqdefault.jpg" alt="" loading="lazy" decoding="async"><svg class="yt-btn" viewBox="0 0 68 48" aria-hidden="true"><path class="bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"/><path d="M45 24 27 14v20" fill="#fff"/></svg></button></div><p>A Little Further. Together.</p></article>
+    <article class="yt-card"><div class="yt"><button type="button" class="yt-play" data-yt="omaS7Uw8sIw" data-title="Problem" aria-label="Play video: Problem"><img src="https://i.ytimg.com/vi/omaS7Uw8sIw/hqdefault.jpg" alt="" loading="lazy" decoding="async"><svg class="yt-btn" viewBox="0 0 68 48" aria-hidden="true"><path class="bg" d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"/><path d="M45 24 27 14v20" fill="#fff"/></svg></button></div><p>A familiar problem. A clearer way forward.</p></article>
+  </div>
+</section>
+
+<section class="chapter" id="nexora">
+  <div class="chapter-intro">
+    <p class="role">03 · Nexora</p>
+    <h2>An online store: home, shop and wearables.</h2>
+    <p class="mute">The home page leads. The other pages sit in the carousel. The wearables page runs live below so you can scroll through it.</p>
+    <div class="chapter-meta">
+      <div><b>Role</b><span>Store design and build</span></div>
+      <div><b>Live</b><span>edln1.github.io/Nexora</span></div>
+    </div>
+    <div class="links" style="margin-top:22px">
+      <a href="https://edln1.github.io/Nexora/" target="_blank" rel="noopener">Visit the store</a>
+    </div>
+  </div>
+  <div class="nx-home-pad"><img loading="lazy" decoding="async" src="assets/nexora/index.webp" alt="Nexora home"></div>
+  <div class="carousel pad" id="nxCarousel">
+    <div class="car-frame"><figure class="car-slide is-on" data-car="0"><img loading="lazy" decoding="async" src="assets/nexora/shop.webp" alt="Shop"><figcaption>Shop</figcaption></figure><figure class="car-slide" data-car="1"><img loading="lazy" decoding="async" src="assets/nexora/product.webp" alt="Product"><figcaption>Product</figcaption></figure><figure class="car-slide" data-car="2"><img loading="lazy" decoding="async" src="assets/nexora/nexus-hub.webp" alt="Nexus Hub"><figcaption>Nexus Hub</figcaption></figure><figure class="car-slide" data-car="3"><img loading="lazy" decoding="async" src="assets/nexora/technology.webp" alt="Technology"><figcaption>Technology</figcaption></figure><figure class="car-slide" data-car="4"><img loading="lazy" decoding="async" src="assets/nexora/gadgets.webp" alt="Gadgets"><figcaption>Gadgets</figcaption></figure><figure class="car-slide" data-car="5"><img loading="lazy" decoding="async" src="assets/nexora/commerce.webp" alt="Commerce"><figcaption>Commerce</figcaption></figure><figure class="car-slide" data-car="6"><img loading="lazy" decoding="async" src="assets/nexora/ai-voice-recorder.webp" alt="AI Voice Recorder"><figcaption>AI Voice Recorder</figcaption></figure><figure class="car-slide" data-car="7"><img loading="lazy" decoding="async" src="assets/nexora/lightfield-frame.webp" alt="Lightfield Frame"><figcaption>Lightfield Frame</figcaption></figure><figure class="car-slide" data-car="8"><img loading="lazy" decoding="async" src="assets/nexora/levitating-speaker.webp" alt="Levitating Speaker"><figcaption>Levitating Speaker</figcaption></figure><figure class="car-slide" data-car="9"><img loading="lazy" decoding="async" src="assets/nexora/ar99-display-glasses.webp" alt="AR99 Glasses"><figcaption>AR99 Glasses</figcaption></figure></div>
+    <div class="car-nav">
+      <button class="car-btn" id="carPrev" type="button" aria-label="Prev">←</button>
+      <div class="car-dots" id="carDots"><button type="button" class="car-dot is-on" data-car="0" aria-label="Shop"></button><button type="button" class="car-dot" data-car="1" aria-label="Product"></button><button type="button" class="car-dot" data-car="2" aria-label="Nexus Hub"></button><button type="button" class="car-dot" data-car="3" aria-label="Technology"></button><button type="button" class="car-dot" data-car="4" aria-label="Gadgets"></button><button type="button" class="car-dot" data-car="5" aria-label="Commerce"></button><button type="button" class="car-dot" data-car="6" aria-label="AI Voice Recorder"></button><button type="button" class="car-dot" data-car="7" aria-label="Lightfield Frame"></button><button type="button" class="car-dot" data-car="8" aria-label="Levitating Speaker"></button><button type="button" class="car-dot" data-car="9" aria-label="AR99 Glasses"></button></div>
+      <button class="car-btn" id="carNext" type="button" aria-label="Next">→</button>
+    </div>
+  </div>
+  <div class="full-embed" id="wearables-full">
+    <div class="bar"><span>Nexora Wearables · live page · scroll inside</span><a href="https://edln1.github.io/Nexora/#wearables.html" target="_blank" rel="noopener">Open ↗</a></div>
+    <iframe title="Nexora Wearables" src="https://nexora.synapses.cloud/#wearables.html" loading="lazy" allowfullscreen></iframe>
+  </div>
+</section>
+
+<section class="close" id="ask">
+  <p class="kicker">Contact</p>
+  <h2>Want to see more of the work?</h2>
+  <p>Give me fifteen minutes and I’ll walk you through Ivanta, Synapses and Nexora.</p>
+  <div class="links" style="margin-top:22px">
+    <a href="mailto:kenneth.hui73@gmail.com">kenneth.hui73@gmail.com</a>
+    <a href="https://www.linkedin.com/in/kenneth-h-a99269119/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="Kenneth-Hui-Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    <a href="https://www.youtube.com/@SynapsesLabs" target="_blank" rel="noopener">YouTube</a>
+  </div>
+  <p class="sign">Kenneth Hui · Product Engineer &amp; Digital Brand Strategist · Vancouver</p>
+</section>
+<script>
+
+// FULLSCREEN DECK: cards peek underneath at bottom; flip reveals next one-at-a-time
+const cards = [...document.querySelectorAll('.flip-card')];
+const prog = document.getElementById('flipProg');
+prog.innerHTML = '';
+cards.forEach((_,i)=>{ const el=document.createElement('i'); if(i===0) el.classList.add('on'); prog.appendChild(el); });
+const ticks = [...prog.querySelectorAll('i')];
+
+function renderFlip(progress){
+  const n = cards.length;
+  const max = Math.max(n - 1, 1);
+  const f = Math.min(1, Math.max(0, progress)) * max;
+  const i0 = Math.min(n - 1, Math.floor(f));
+  const t = f - i0; // 0..1 transition from i0 -> i0+1
+
+  cards.forEach((card, i) => {
+    const face = card.querySelector('.flip-face');
+    let y = 0, s = 1, o = 1, z = 1, r = 0;
+
+    if (i < i0) {
+      // already flipped away
+      o = 0;
+      y = -110;
+      z = 0;
+    } else if (i === i0) {
+      // TOP card — full screen, then flips up revealing next
+      z = 40;
+      // while resting, slightly show deck under it via next cards' peeks
+      // during t: hinge flip up
+      y = -t * 108;
+      r = -t * 14;
+      s = 1 - t * 0.04;
+      o = 1 - Math.pow(t, 1.2) * 0.95;
+    } else if (i === i0 + 1) {
+      // NEXT — sitting in deck under top, then becomes full
+      z = 30;
+      const peekY = 4.5; // % peek when waiting under
+      const peekS = 0.965;
+      y = peekY * (1 - t);
+      s = peekS + (1 - peekS) * t;
+      o = 1;
+      r = 0;
+    } else if (i === i0 + 2) {
+      // peek deeper in stack
+      z = 20;
+      y = 8.5;
+      s = 0.93;
+      o = 1;
+    } else if (i === i0 + 3) {
+      z = 10;
+      y = 12;
+      s = 0.9;
+      o = 1;
+    } else {
+      // deeper — hidden under stack visual
+      z = 1;
+      y = 14;
+      s = 0.88;
+      o = 0;
+    }
+
+    card.style.zIndex = String(z);
+    card.style.opacity = String(o);
+    face.style.transform = `translate3d(0, ${y}%, 0) scale(${s}) rotate(${r}deg)`;
+    face.style.borderRadius = (i === i0 && t < 0.02) ? '0px' : '18px 18px 0 0';
+  });
+
+  const active = Math.min(n - 1, Math.round(f));
+  ticks.forEach((el, idx) => el.classList.toggle('on', idx === active));
+}
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reduced && window.Lenis && window.gsap && window.ScrollTrigger) {
+  gsap.registerPlugin(ScrollTrigger);
+  const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t)=>lenis.raf(t*1000));
+  gsap.ticker.lagSmoothing(0);
+  ScrollTrigger.create({
+    trigger: '.flip-sec',
+    start: 'top top',
+    end: () => '+=' + (innerHeight * cards.length),
+    scrub: true,
+    onUpdate: (self) => renderFlip(self.progress),
+  });
+  renderFlip(0);
+} else {
+  addEventListener('scroll', () => {
+    const sec = document.querySelector('.flip-sec');
+    const total = sec.offsetHeight - innerHeight;
+    const scrolled = Math.min(Math.max(-sec.getBoundingClientRect().top, 0), total);
+    renderFlip(total ? scrolled/total : 0);
+  }, {passive:true});
+  renderFlip(0);
+}
+
+// carousel
+let car = 0;
+const slides = [...document.querySelectorAll('.car-slide')];
+const dots = [...document.querySelectorAll('.car-dot')];
+function showCar(i){
+  if (!slides.length) return;
+  car = (i + slides.length) % slides.length;
+  slides.forEach((s,idx)=>s.classList.toggle('is-on', idx===car));
+  dots.forEach((d,idx)=>d.classList.toggle('is-on', idx===car));
+}
+document.getElementById('carPrev')?.addEventListener('click', ()=>showCar(car-1));
+document.getElementById('carNext')?.addEventListener('click', ()=>showCar(car+1));
+dots.forEach(d=>d.addEventListener('click', ()=>showCar(+d.dataset.car)));
+
+// mark dead embeds if iframe errors (cross-origin silent — also timeout check for blank)
+document.querySelectorAll('[data-embed] iframe').forEach((frame) => {
+  frame.addEventListener('error', () => frame.closest('[data-embed]')?.classList.add('is-dead'));
+});
+// YouTube click-to-play facades (file:// can't play embeds: Error 153 -> open on YouTube instead)
+document.querySelectorAll('.yt-play[data-yt]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.yt;
+    if (!/^https?:$/.test(location.protocol)) {
+      window.open('https://www.youtube.com/watch?v=' + id, '_blank', 'noopener');
+      return;
+    }
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1';
+    f.title = btn.dataset.title || 'YouTube video';
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+    f.setAttribute('allowfullscreen', '');
+    btn.replaceWith(f);
+  });
+});
+</script>
+</body>
+</html>
