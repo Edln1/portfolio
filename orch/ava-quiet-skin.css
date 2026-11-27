@@ -77,6 +77,23 @@ html[data-our-edition] .homepage--mist .top-text__label:hover {
   background: #1c2330;
 }
 
+html[data-our-edition] .bday__go.btn--filled {
+  background: #1b1a17;
+  border-color: #a49b85;
+  color: #f1ede3;
+}
+
+html[data-our-edition] .bday__go.btn--filled:is(:hover, :focus-visible) {
+  background: #e8dfcd;
+  border-color: #e8dfcd;
+  color: #191713;
+}
+
+html[data-our-edition] .bday__go.btn--filled:focus-visible {
+  outline: 2px solid #e8dfcd;
+  outline-offset: 4px;
+}
+
 html[data-our-edition] .header__navigation-button[data-v-327435f4] {
   border-color: #a9b5c34d;
   color: #e8ecf3;
