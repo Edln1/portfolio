@@ -1,0 +1,12 @@
+html[data-motion-backdrop] #wwb-deep-space {
+  background: #111e2b;
+}
+
+html[data-motion-backdrop] #wwb-deep-space::after {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, #05080d26 0 1px, transparent 1px 3px);
+  opacity: .38;
+  pointer-events: none;
+  content: "";
+}
