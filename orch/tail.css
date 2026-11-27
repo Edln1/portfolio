@@ -1,0 +1,443 @@
+#portfolio-field {
+  --orch-paper:#f5f4f2;
+  --orch-side:clamp(20px,4vw,72px);
+  --orch-alpha:0;
+  position:relative;
+  isolation:isolate;
+  z-index:6000;
+  color:var(--orch-paper);
+  background:#08090b;
+  font:400 16px/1.4 Helvetica, Arial, sans-serif;
+}
+#portfolio-field *,#portfolio-field *::before,#portfolio-field *::after {box-sizing:border-box}
+#portfolio-field a {color:inherit;text-decoration:none}
+#portfolio-field button {font:inherit;color:inherit;cursor:pointer}
+#portfolio-field :is(button,a):focus-visible {outline:2px solid #efc9ae;outline-offset:5px}
+#portfolio-field :is(img,video) {display:block;max-width:100%}
+#portfolio-field figure,#portfolio-field p {margin:0}
+#portfolio-field canvas {position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:var(--orch-alpha)}
+#portfolio-field:not([data-active]) > canvas {opacity:0;visibility:hidden}
+#portfolio-field #world-wave {z-index:1}
+#portfolio-field #journey {position:relative;z-index:2}
+#portfolio-field .orch-controls {position:fixed;inset:0;z-index:3;pointer-events:none;visibility:hidden}
+#portfolio-field[data-active] .orch-controls {visibility:visible}
+#portfolio-field .orch-controls button {pointer-events:auto;position:absolute;right:var(--orch-side);display:flex;align-items:center;gap:8px;white-space:nowrap}
+#portfolio-field [data-open-index] {
+  top:clamp(18px,4.1vh,52px);
+  border:1px solid #d5dde330;
+  min-height:48px;
+  padding:0 20px;
+  border-radius:40px;
+  background:#dce4ee12;
+  backdrop-filter:blur(10px);
+  font-size:.74rem;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  font-weight:700;
+}
+#portfolio-field [data-open-index] i {display:block;width:6px;height:6px;border-radius:50%;background:#a4ccb3;box-shadow:0 0 8px #a4ccb3}
+#portfolio-field #sound-toggle {bottom:clamp(16px,5.7vh,54px);border:0;min-height:44px;padding:0;background:transparent;font-size:.75rem;text-transform:uppercase;letter-spacing:.02em}
+#portfolio-field .orch-waveform {display:block;width:32px;height:11px;background:linear-gradient(0deg,transparent 40%,currentColor 42% 52%,transparent 54%);clip-path:polygon(0 36%,14% 10%,25% 24%,37% 68%,54% 90%,72% 36%,87% 14%,100% 26%,100% 48%,87% 36%,73% 54%,55% 100%,33% 94%,13% 30%,0 62%)}
+#portfolio-field #sound-toggle[aria-pressed=true] .orch-waveform {animation:orch-pulse .7s ease-in-out infinite alternate;opacity:1}
+@keyframes orch-pulse {to{transform:scaleY(1.5)}}
+#portfolio-field .field-intro {min-height:86svh;display:flex;align-items:flex-end;padding:16vh var(--orch-side) 10vh}
+#portfolio-field .field-intro p {font-weight:400;font-size:clamp(1.85rem,3.3vw,3.5rem);letter-spacing:-.064em;line-height:1.1;max-width:33ch;text-wrap:pretty}
+#portfolio-field .project-sequence {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,34px);align-items:start;row-gap:clamp(54px,12vh,156px);padding:2vh var(--orch-side) 19vh}
+#portfolio-field .project-plane {min-width:0;scroll-margin-top:12vh}
+#portfolio-field .plane-ivanta {grid-column:1 / span 7}
+#portfolio-field .plane-synapses {grid-column:9 / span 4;margin-top:25vh}
+#portfolio-field .plane-stride {grid-column:2 / span 5;margin-top:-10vh}
+#portfolio-field .plane-offlist {grid-column:8 / span 5;margin-top:18vh}
+#portfolio-field .plane-vr {grid-column:2 / span 9;margin-top:-5vh}
+#portfolio-field .case-media {display:block;position:relative}
+#portfolio-field .case-surface {position:relative;aspect-ratio:16/9;overflow:hidden;background:#12161a;box-shadow:0 12px 32px #0003}
+#portfolio-field .plane-synapses .case-surface {aspect-ratio:16/9}
+#portfolio-field .project-options:empty {display:none}
+#portfolio-field .plane-stride .case-surface {aspect-ratio:1.27}
+#portfolio-field .plane-stride .case-surface video {object-position:66% center}
+#portfolio-field .plane-offlist .case-surface {aspect-ratio:1.37}
+#portfolio-field .plane-vr .case-surface {aspect-ratio:1.87}
+#portfolio-field .case-surface :is(img,video) {width:100%;height:100%;object-fit:cover}
+#portfolio-field .case-surface[data-wave-visible] {transform:none!important;clip-path:none!important;background:none!important;box-shadow:none!important}
+#portfolio-field .case-surface[data-wave-visible] > :is(video,img) {opacity:0}
+#portfolio-field .view-case {
+  position:absolute;
+  left:17px;
+  bottom:17px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-height:43px;
+  padding:0 15px;
+  border-radius:100px;
+  color:#fff;
+  background:#141618e6;
+  font-size:.75rem;
+  text-transform:uppercase;
+  opacity:0;
+  transform:translateY(6px);
+  transition:opacity .23s,transform .23s;
+}
+#portfolio-field .view-case b {font-size:1.16rem;font-weight:400}
+#portfolio-field .case-media:hover .view-case,#portfolio-field .case-media:focus-visible .view-case {opacity:1;transform:none}
+#portfolio-field figcaption {display:flex;align-items:baseline;gap:10px;color:#eae9e7;margin-top:10px;font-size:.84rem;text-shadow:0 2px 15px #000}
+#portfolio-field figcaption::before {content:"";width:4px;height:4px;flex:none;align-self:center;background:#fdfcf9;border-radius:50%}
+#portfolio-field figcaption small {font-size:.77rem;color:#b0afad}
+#portfolio-field .field-footer {min-height:49svh;padding:12vh var(--orch-side) 12vh;border-top:1px solid #fff2;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+#portfolio-field .field-footer .email {font-size:clamp(2.7rem,9vw,10rem);letter-spacing:-.075em;line-height:.9}
+#portfolio-field .field-footer > div {display:flex;flex-direction:column;gap:8px;font-size:.85rem}
+#portfolio-field dialog {color:var(--orch-paper);background:#0b0c0f;border:0;padding:0;max-width:100%;max-height:100%;overflow:auto}
+#portfolio-field dialog::backdrop {background:#030306b8;backdrop-filter:blur(10px)}
+#portfolio-field dialog[open] {animation:orch-case-in .43s cubic-bezier(.17,.8,.27,1) both}
+@keyframes orch-case-in {from {opacity:0;transform:translateY(10px)}to {opacity:1;transform:translateY(0)}}
+#portfolio-field .index-dialog {margin:0 0 0 auto;width:min(610px,100vw);height:100%;padding:clamp(22px,5vw,70px);border-left:1px solid #eee9df30}
+#portfolio-field :is(.index-head,.index-footer) {display:flex;justify-content:space-between;gap:10px;align-items:center}
+#portfolio-field :is(.index-head p,.index-footer) {font:600 .75rem/1.3 Consolas,monospace;color:#bdbdc0;text-transform:uppercase}
+#portfolio-field .index-dialog h2 {font-size:clamp(2.8rem,7vw,5.6rem);line-height:.9;letter-spacing:-.085em;font-weight:500;margin:12vh 0 4vh}
+#portfolio-field .index-dialog nav {border-bottom:1px solid #fff3}
+#portfolio-field .index-dialog nav a {border-top:1px solid #fff3;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:61px;font-size:clamp(1.1rem,2.4vw,1.56rem);letter-spacing:-.02em}
+#portfolio-field .index-dialog small {font-size:.75rem;color:#aaabad;text-align:right}
+#portfolio-field .index-footer {margin-top:28px}
+#portfolio-field :is(.index-head button,.index-footer button,.project-bar button) {border:1px solid #f0eae43a;background:#0a0a0d78;backdrop-filter:blur(8px);border-radius:100px;min-height:42px;padding:0 14px;white-space:nowrap;font:650 .73rem/1 Consolas,monospace;text-transform:uppercase}
+#portfolio-field :is(.index-head button,.index-footer button,.project-bar button):hover {background:#f7f2ed26}
+#portfolio-field .project-dialog {width:100%;height:100%;max-width:none;max-height:none;overscroll-behavior:contain}
+#portfolio-field .project-bar {position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:70px;padding:0 var(--orch-side);margin-bottom:-70px}
+#portfolio-field .project-bar > div {display:flex;gap:6px}
+#portfolio-field .project-stage {position:relative;min-height:100svh;display:flex;align-items:flex-end;isolation:isolate}
+#portfolio-field .project-visual {position:absolute;inset:0;z-index:-2;overflow:hidden;background:#121318}
+#portfolio-field .project-visual :is(img,video) {width:100%;height:100%;object-fit:cover}
+#portfolio-field .project-stage::after {position:absolute;inset:0;z-index:-1;content:"";pointer-events:none;background:linear-gradient(0deg,#07090cef 0%,#07090c72 37%,transparent 73%),linear-gradient(90deg,#07090c92,transparent 57%)}
+#portfolio-field .project-stage[data-film=true] {display:block;padding-top:78px}
+#portfolio-field .project-stage[data-film=true]::after {display:none}
+#portfolio-field .project-stage[data-film=true] .project-visual {position:relative;z-index:0;display:grid;place-items:center;background:#040405}
+#portfolio-field .project-stage[data-film=true] .project-visual video {width:min(100%,1060px);height:auto;max-height:73svh;object-fit:contain}
+#portfolio-field .project-copy {margin:0 var(--orch-side);padding:14vh 0 8vh;max-width:42rem;text-shadow:0 3px 20px #000}
+#portfolio-field .project-stage[data-film=true] .project-copy {padding-top:6vh}
+#portfolio-field .project-copy .eyebrow {margin:0 0 13px;color:#dbd4ce;font:600 .76rem/1.4 Consolas,monospace;text-transform:uppercase}
+#portfolio-field .project-copy h2 {font-size:clamp(3.3rem,8.6vw,9rem);line-height:.8;font-weight:430;letter-spacing:-.081em;margin:0 0 20px}
+#portfolio-field .project-copy p {max-width:46ch;color:#efebe5;line-height:1.5;font-size:clamp(1rem,1.48vw,1.22rem)}
+#portfolio-field .project-link {min-height:43px;display:inline-flex;align-items:center;padding:0 13px;margin-top:16px;border:1px solid #f0eae43a;border-radius:100px;font-size:.82rem;background:#09090c88}
+#portfolio-field .project-options {display:flex;flex-wrap:wrap;gap:7px;padding:16px var(--orch-side) 20px;border-top:1px solid #f0eae432}
+#portfolio-field .project-options button {border:1px solid #edeae32e;background:transparent;min-height:41px;border-radius:100px;padding:0 12px;font-size:.81rem}
+#portfolio-field .project-options button[aria-pressed=true] {background:#f3efea;color:#150f15;border-color:#f3efea}
+#portfolio-field .project-caption {padding:0 var(--orch-side) 28px;color:#c1bbb6;font-size:.84rem}
+#portfolio-field[data-motion=off] *,#portfolio-field[data-motion=off] *::before,#portfolio-field[data-motion=off] *::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(hover:none) {#portfolio-field .view-case {opacity:1;transform:none}}
+@media(max-width:720px) {
+  #portfolio-field .field-intro {min-height:70svh;padding-bottom:14vh}
+  #portfolio-field .field-intro p {font-size:clamp(1.72rem,7vw,2.7rem)}
+  #portfolio-field .project-sequence {grid-template-columns:1fr;row-gap:13vh;padding-top:4vh}
+  #portfolio-field .project-plane {grid-column:1;margin-top:0}
+  #portfolio-field :is(.plane-synapses,.plane-offlist) {width:75%;justify-self:end}
+  #portfolio-field .plane-stride {width:85%}
+  #portfolio-field :is(.case-surface,.plane-vr .case-surface) {aspect-ratio:1.44}
+  #portfolio-field .plane-ivanta .case-surface {aspect-ratio:1672 / 941}
+  #portfolio-field figcaption {flex-wrap:wrap;row-gap:0}
+  #portfolio-field .field-footer {min-height:41svh;flex-direction:column;align-items:flex-start;justify-content:flex-end}
+  #portfolio-field .project-bar button {padding-inline:7px;font-size:.64rem}
+}
+
+
+#portfolio-field [data-project-view="ivanta"] .project-options {padding-top:78px;padding-bottom:12px;border-top:0}
+#portfolio-field [data-project-view="ivanta"] .project-stage[data-film=true] {padding-top:0}
+
+#portfolio-field [data-project-view="synapses"] {
+  background: #0b0c10;
+}
+
+#portfolio-field [data-project-view="synapses"] .project-stage {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.65fr);
+  grid-template-areas: "copy product";
+  align-items: center;
+  gap: clamp(24px, 5vw, 96px);
+  max-width: 1560px;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: clamp(90px, 14svh, 145px) var(--orch-side) 64px;
+}
+
+#portfolio-field [data-project-view="synapses"] .project-stage::after {
+  display: none;
+}
+
+#portfolio-field [data-project-view="synapses"] .project-visual {
+  grid-area: product;
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  display: block;
+  align-self: center;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #9ba6c43b;
+  border-radius: 12px;
+  background: #05060a;
+  box-shadow: 0 24px 65px #0006;
+}
+
+#portfolio-field [data-project-view="synapses"] .project-visual :is(img, video) {
+  width: 100%;
+  height: auto;
+  max-height: 68svh;
+  object-fit: contain;
+}
+
+#portfolio-field [data-project-view="synapses"] .project-copy {
+  grid-area: copy;
+  margin: 0;
+  padding: 0;
+  text-shadow: none;
+}
+
+#portfolio-field [data-project-view="synapses"] .project-copy h2 {
+  margin-bottom: 20px;
+  font-size: clamp(2.7rem, 4.5vw, 4.85rem);
+  line-height: .99;
+  letter-spacing: -.068em;
+  text-wrap: balance;
+}
+
+#portfolio-field [data-project-view="synapses"] .project-copy p:not(.eyebrow) {
+  max-width: 30ch;
+  color: #c0c4cf;
+  font-size: clamp(.98rem, 1.15vw, 1.13rem);
+  line-height: 1.55;
+}
+
+#portfolio-field [data-project-view="synapses"] .project-options {
+  margin-top: 26px;
+  padding: 0;
+  border: 0;
+}
+
+#portfolio-field [data-project-view="synapses"] .project-options button {
+  min-height: 44px;
+  padding-inline: 15px;
+  border-color: #bec4d448;
+}
+
+#portfolio-field [data-project-view="synapses"] .project-options button[aria-pressed="true"] {
+  background: #e5e8f0;
+  color: #10131b;
+}
+
+#portfolio-field [data-project-view="synapses"] .project-link {
+  margin-top: 13px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #c8cbd7;
+  text-decoration: underline;
+  text-decoration-color: #c8cbd766;
+  text-underline-offset: 4px;
+}
+
+#portfolio-field [data-project-view="synapses"] .project-caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  padding: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  #portfolio-field [data-project-view="synapses"] .project-stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "product";
+    align-content: start;
+    gap: 19px;
+    padding-top: 88px;
+    padding-bottom: 32px;
+  }
+
+  #portfolio-field [data-project-view="synapses"] .project-copy h2 {
+    margin-bottom: 14px;
+    text-wrap: initial;
+  }
+
+  #portfolio-field [data-project-view="synapses"] .project-options {
+    margin-top: 18px;
+  }
+}
+
+#portfolio-field .ivanta-world {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: 100svh;
+  padding: 96px var(--orch-side) clamp(44px, 9svh, 108px);
+  background:
+    linear-gradient(0deg, #0a0b11e8, #0b0c1238 58%, transparent),
+    linear-gradient(90deg, #090b14e0, #0c0f1669 40%, transparent 73%),
+    #11131a url("/orch/assets/ivanta-case-world.webp") 64% center / cover no-repeat;
+}
+
+#portfolio-field .ivanta-world-copy {
+  max-width: 38rem;
+  text-shadow: 0 2px 18px #090b11c7;
+}
+
+#portfolio-field .ivanta-world-type {
+  color: #e3d6bf;
+  font: 600 .73rem/1.4 Helvetica, Arial, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+#portfolio-field .ivanta-world h2 {
+  margin: 12px 0 16px;
+  color: #fff9ed;
+  font: 400 clamp(4.65rem, 10.5vw, 9.25rem)/.88 Georgia, serif;
+  letter-spacing: -.052em;
+}
+
+#portfolio-field .ivanta-world-description {
+  max-width: 34ch;
+  color: #eee8dc;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.5;
+}
+
+#portfolio-field .ivanta-screenings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 27px;
+}
+
+#portfolio-field .ivanta-screenings button,
+#portfolio-field .ivanta-screening-header button,
+#portfolio-field .stride-tour-header :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid #f4e9d153;
+  border-radius: 100px;
+  background: #0b0d16cd;
+  color: #f6f0e3;
+  font-size: .85rem;
+}
+
+#portfolio-field .ivanta-screenings button:first-child {
+  border-color: #f1e2c6;
+  background: #f1e2c6;
+  color: #201a13;
+  font-weight: 650;
+}
+
+#portfolio-field .ivanta-screenings button span {
+  opacity: .71;
+  font-size: .72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#portfolio-field .ivanta-screenings button:hover,
+#portfolio-field .ivanta-screenings button:focus-visible {
+  border-color: #fff1d7;
+}
+
+#portfolio-field .ivanta-screening {
+  width: min(1180px, calc(100% - 2 * var(--orch-side)));
+  max-height: calc(100svh - 24px);
+  border: 1px solid #f1e3ca34;
+  border-radius: 13px;
+  background: #0b0d12;
+}
+
+#portfolio-field .ivanta-screening::backdrop {
+  background: #05070ad9;
+  backdrop-filter: blur(7px);
+}
+
+#portfolio-field .ivanta-screening-header,
+#portfolio-field .stride-tour-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 63px;
+  padding: 8px 15px;
+}
+
+#portfolio-field .ivanta-screening-header h3 {
+  margin: 0;
+  font-size: clamp(.93rem, 2vw, 1.25rem);
+  font-weight: 500;
+}
+
+#portfolio-field .ivanta-screening-media video {
+  width: 100%;
+  max-height: calc(100svh - 103px);
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #050609;
+}
+
+#portfolio-field .stride-tour[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+}
+
+#portfolio-field .stride-tour iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #05060a;
+}
+
+#portfolio-field .stride-h1-link {
+  margin-right: 10px;
+  border-color: #f1e7dca3;
+  background: #f1e7dc;
+  color: #161516;
+  font-weight: 650;
+}
+
+@media (max-width: 650px) {
+  #portfolio-field .ivanta-world {
+    padding-bottom: 34px;
+    background-position: center, center, 66% center;
+  }
+
+  #portfolio-field .ivanta-screening {
+    width: calc(100% - 22px);
+  }
+
+  #portfolio-field .ivanta-screening-header button,
+  #portfolio-field .stride-tour-header :is(button, a) {
+    padding-inline: 10px;
+    font-size: .76rem;
+  }
+}
+
+#portfolio-field #project-content[data-project-view="synapses"] {
+  position: relative;
+  isolation: isolate;
+  background: #08090d;
+}
+
+#portfolio-field #project-content[data-project-view="synapses"] > .synapses-case-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: .8;
+  pointer-events: none;
+}
+
+#portfolio-field #project-content[data-project-view="synapses"] > .project-stage {
+  z-index: 1;
+}

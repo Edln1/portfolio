@@ -1,0 +1,1 @@
+import{s as e}from"#entry";function t(){if(typeof document>`u`)return null;let t=document.querySelector(`.mist-field`);return t?.closest(`.site-mist`)&&!e.on?null:t?.__mist||null}export{t};

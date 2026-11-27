@@ -1,0 +1,196 @@
+/* One passive Ava-like field behind the whole portfolio. */
+html[data-our-edition] {
+  --wwb-ink: #080a10;
+  --wwb-black: #010103;
+  --wwb-paper: #edf0f6;
+  --wwb-lilac: #bec4d4;
+  --wwb-copper: #a2adbe;
+  --ps-color-dots: #7e899e;
+  --ps-color-surface: #10131b;
+  --ps-color-hairline: #d4dfef28;
+}
+
+html[data-our-edition] body {
+  position: relative;
+  isolation: isolate;
+  background: #010103;
+}
+
+#wwb-deep-space {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #010103;
+}
+
+#wwb-deep-space canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+html[data-our-edition] .homepage .intro-sub {
+  text-transform: none;
+}
+
+html[data-our-edition] :is(.site-mist, .homehero-3d-scene--wrapper) {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+html[data-our-edition] .homepage--mist :is(.circle--wrapper, .psychoactive__horizontal, .psychoactive__vertical) {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+html[data-our-edition] .homepage--mist :is(.hero__intro, .hero__intro_wrapper, .scene, .hero-fallback, .homepage__content, .desktop-intro) {
+  background: transparent;
+}
+
+html[data-our-edition] .homepage--mist .bottom-text__scale {
+  text-shadow: none;
+}
+
+html[data-our-edition] .homepage--mist .center__line {
+  background: linear-gradient(90deg, #b8c9e24a, #b8c9e211);
+}
+
+html[data-our-edition] .homepage--mist :is(.center__part_dot, .player__dots) {
+  color: #a1adbf;
+}
+
+html[data-our-edition] .homepage--mist :is(.play-reel-text, .play-time-text, .center__text) {
+  color: #b9c2cf;
+}
+
+html[data-our-edition] .homepage--mist .top-text__label {
+  border-color: #b7c5da55;
+  background: #10141d75;
+}
+
+html[data-our-edition] .homepage--mist .top-text__label:hover {
+  border-color: #b7c5daa0;
+  background: #1c2330;
+}
+
+html[data-our-edition] .header__navigation-button[data-v-327435f4] {
+  border-color: #a9b5c34d;
+  color: #e8ecf3;
+}
+
+html[data-our-edition] .header__navigation-button[data-v-327435f4]::before {
+  background: #11151dda;
+}
+
+html[data-our-edition] :is(#header-logo, #loader-logo)::after {
+  content: "WWB";
+  display: grid;
+  place-items: center;
+  inset: 0;
+  transform: none;
+  border: 0;
+  box-shadow: none;
+  background: none;
+  color: #e0e5ef;
+  font: 600 12px/1 Arial, sans-serif;
+  letter-spacing: .14em;
+}
+
+html[data-our-edition] .hero-mobile__navigation::after,
+html[data-our-edition] .hero-mobile__navigation::before {
+  display: none;
+}
+
+html[data-our-edition] .navigation-mobile__logo > span {
+  visibility: hidden;
+}
+
+html[data-our-edition] .navigation-mobile__logo::after {
+  inset: 50% auto auto 50%;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 1px;
+  background: #abb6c9;
+  box-shadow: none;
+}
+
+html[data-our-edition] .homepage--mist .player__preview_overlay {
+  box-shadow: inset 0 0 0 1px #b7c6dc33;
+}
+
+html[data-our-edition] .play-button--floating {
+  color: #101722;
+  border-color: #c9d3e577;
+  background: #dbe3f1;
+}
+
+html[data-our-edition] .play-button--floating::before,
+html[data-our-edition] .play-button--floating:hover::before,
+html[data-our-edition] .play-button--floating.play-button--transparent::before {
+  border-color: #c9d3e577;
+}
+
+html[data-our-edition] .play-button--floating.play-button--transparent {
+  color: #e8edf5;
+  background: #0c1019ce;
+}
+
+html[data-our-edition] :is(.hero-mobile__navigation, .navigation-mobile__background) {
+  background: #10141d;
+}
+
+html[data-our-edition] .hero-mobile__navigation > .text,
+html[data-our-edition] .navigation-mobile__button {
+  color: #e2e8f1;
+}
+
+html[data-our-edition] .hero-mobile__navigation_button,
+html[data-our-edition] .homepage--mist .hero-mobile__player_controls .controls-button::before {
+  background: #dbe3f1;
+  color: #101722;
+}
+
+html[data-our-edition] #portfolio-field {
+  background: transparent;
+  --orch-paper: #edf0f6;
+}
+
+html[data-our-edition]:has(#portfolio-field[data-active]) :is(#__nuxt .header, #header-navigation-mobile) {
+  visibility: hidden !important;
+}
+
+html[data-our-edition] #portfolio-field .field-intro {
+  min-height: 65svh;
+}
+
+html[data-our-edition] #portfolio-field .field-intro p {
+  font-size: clamp(1.8rem, 3vw, 3.1rem);
+}
+
+@media (width <= 768px) {
+  html[data-our-edition] .homepage .hero-mobile__player_preview,
+  html[data-our-edition]:not(:has(.hero-mobile__navigation[style*="display: flex"])) .homepage .hero-mobile__player_video {
+    inset: 50% auto auto 50%;
+    width: min(calc(100% - 32px), 540px);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    translate: -50% -50%;
+    border-radius: 8px;
+  }
+
+  html[data-our-edition] .homepage .hero-mobile__player_preview {
+    background-image: url("/orch/assets/reel-poster.webp");
+  }
+
+  html[data-our-edition] .homepage .hero-mobile__player_overlay {
+    display: none;
+  }
+}
+

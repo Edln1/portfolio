@@ -1,0 +1,1 @@
+var e={ease:`power3.out`,start:`top 90%`,rise:.6,stagger:.06,staggerCap:.4,label:.9,labelAppear:.35,lineAt:.1,lineFade:.3,lineDraw:.7,contentAt:.2,content:.9,count:1,countEase:`power2.out`,numberScramble:1.2,numberAppear:.4};export{e as t};

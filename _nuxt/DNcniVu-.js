@@ -1,0 +1,1 @@
+import{L as e,l as t,pt as n}from"./w3mIimqB.js";import{o as r}from"./DS3z09WF.js";import{b as i}from"#entry";function a(){let a=r(`(max-width: 768px)`),o=i(`ps-ssr-width`),s=typeof o.value==`number`&&o.value<=768,c=n(!1);return e(()=>{c.value=!0}),t(()=>c.value?a.value:s)}export{a as t};

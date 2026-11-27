@@ -1,0 +1,1 @@
+import{r as e}from"./BUpWfp3l.js";var t=e(`/img/featured/webflow.svg`);export{t};
