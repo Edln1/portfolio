@@ -215,6 +215,8 @@ const assets = '/orch/assets/';
 const planes = [...region.querySelectorAll('.project-plane')].map((el, index) => ({
   el,index,element:el.querySelector('.case-surface'),media:el.querySelector('video,img'),visible:false
 }));
+const imagePlanes = planes.filter(({ media }) => media instanceof HTMLImageElement);
+const videoPlanes = planes.filter(({ media }) => media instanceof HTMLVideoElement);
 let chosenMotion;
 try { chosenMotion = localStorage.getItem('worlds-orch-motion'); } catch {}
 let pendingFrame = 0;
@@ -284,10 +286,30 @@ function syncVideo() {
   }
 }
 
+function revealVideoCards(enabled) {
+  // The native video is the single surface for both its poster and moving frames.
+  for (const { element } of videoPlanes) {
+    const top = enabled ? element.getBoundingClientRect().top : viewport;
+    const progress = clamp((viewport - top) / (viewport * .50));
+    if (progress <= 0 || progress >= 1) {
+      if (element.style.clipPath) element.style.removeProperty('clip-path');
+      continue;
+    }
+    const amplitude = Math.sin(progress * Math.PI);
+    const edge = Array.from({ length: 25 }, (_, index) => {
+      const x = index / 24;
+      const curve = Math.sin(x * Math.PI * 2.2 - progress * Math.PI * 1.3);
+      const y = amplitude * (4.4 + 3.8 * curve);
+      return `${(x * 100).toFixed(2)}% ${y.toFixed(2)}%`;
+    });
+    element.style.clipPath = `polygon(${edge.join(', ')}, 100% 100%, 0 100%)`;
+  }
+}
+
 function configureGraphics() {
   if (!waveLoad) {
     waveLoad = import('./orch-wave.js').then(({ createWaveLayer }) => {
-      waves = createWaveLayer(waveCanvas, planes);
+      waves = createWaveLayer(waveCanvas, imagePlanes);
       requestDraw();
     }).catch(() => {});
   }
@@ -320,6 +342,7 @@ function draw() {
     syncVideo();
   }
   if (!entered) {
+    revealVideoCards(false);
     region.style.setProperty('--orch-alpha', '0');
     return;
   }
@@ -339,8 +362,10 @@ function draw() {
     }
   }
   if (jumpTarget && performance.now() < jumpTarget.until) nearest = ids.indexOf(jumpTarget.id);
-  if (!project.open && !guide.open) setWorld(ids[nearest] || 'arrival');
-  if (!project.open && !guide.open) waves?.update({ motion,scroll:window.scrollY,pointerX,pointerY });
+  const galleryVisible = !project.open && !guide.open;
+  revealVideoCards(galleryVisible && motion);
+  if (galleryVisible) setWorld(ids[nearest] || 'arrival');
+  if (galleryVisible) waves?.update({ motion,scroll:window.scrollY,pointerX,pointerY });
   if (motion) requestDraw();
 }
 
