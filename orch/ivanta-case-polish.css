@@ -1,0 +1,229 @@
+#portfolio-field [data-project-view="ivanta"] {
+  --ivanta-paper: #fff6e8;
+  --ivanta-soft: #c8c0b5;
+  background: #111116;
+}
+
+#portfolio-field .ivanta-world {
+  padding-bottom: clamp(40px, 8svh, 94px);
+  background:
+    linear-gradient(0deg, #101014 0%, #10101560 31%, transparent 71%),
+    linear-gradient(90deg, #0b0d16c9 0%, #0c0e1747 43%, transparent 70%),
+    #151925 url("/orch/assets/ivanta-case-world.webp") center / cover no-repeat;
+}
+
+#portfolio-field .ivanta-world h2 { margin-bottom: 13px; }
+
+#portfolio-field .ivanta-world-subtitle {
+  margin-bottom: 14px;
+  color: var(--ivanta-paper);
+  font: 400 clamp(1.3rem, 2.5vw, 2rem)/1.15 Georgia, serif;
+}
+
+#portfolio-field .ivanta-world-description { max-width: 42ch; }
+
+#portfolio-field .ivanta-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-top: 26px;
+}
+
+#portfolio-field .ivanta-film-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 7px 19px 7px 8px;
+  border: 1px solid #f4e9d6;
+  border-radius: 50px;
+  background: #f4e9d6;
+  color: #241e17;
+  font-size: .88rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: left;
+  transition: background-color .2s;
+}
+
+#portfolio-field .ivanta-film-trigger:hover { background: #fff6e8; }
+
+#portfolio-field .ivanta-film-trigger small {
+  display: block;
+  margin-top: 4px;
+  color: #5b4d3d;
+  font-size: .71rem;
+  font-weight: 500;
+}
+
+#portfolio-field .ivanta-play-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+#portfolio-field .ivanta-play-icon::after {
+  width: 0;
+  height: 0;
+  margin-left: 2px;
+  border: 5px solid transparent;
+  border-right: 0;
+  border-left: 8px solid currentColor;
+  content: "";
+}
+
+#portfolio-field .ivanta-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--ivanta-paper);
+  font-size: .83rem;
+}
+
+#portfolio-field .ivanta-explore span { font-size: 1.2em; }
+#portfolio-field .ivanta-explore:hover { text-decoration: underline; }
+
+#portfolio-field .ivanta-chapter {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: clamp(38px, 8vw, 96px) var(--orch-side) 0;
+}
+
+#portfolio-field .ivanta-chapter:last-of-type { padding-bottom: clamp(54px, 9vw, 110px); }
+
+#portfolio-field .ivanta-chapter h3 {
+  margin: 0 0 clamp(20px, 3vw, 36px);
+  color: var(--ivanta-paper);
+  font: 400 clamp(2rem, 5.4vw, 4.6rem)/1.02 Georgia, serif;
+  letter-spacing: -.045em;
+  scroll-margin-top: 90px;
+}
+
+#portfolio-field .ivanta-chapter :is(.ivanta-scenes, .ivanta-art-grid) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3.8vw, 53px);
+}
+
+#portfolio-field .ivanta-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+#portfolio-field .ivanta-scene-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+#portfolio-field .ivanta-chapter img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #1e1b20;
+}
+
+#portfolio-field .ivanta-scene-art img { transition: transform .35s ease; }
+#portfolio-field .ivanta-scene:hover .ivanta-scene-art img { transform: scale(1.035); }
+
+#portfolio-field .ivanta-scene .ivanta-play-icon {
+  position: absolute;
+  bottom: clamp(9px, 2vw, 23px);
+  left: clamp(9px, 2vw, 23px);
+  border-color: #fff6e88c;
+  background: #151219e0;
+  color: var(--ivanta-paper);
+}
+
+#portfolio-field .ivanta-scene-name {
+  margin-top: 14px;
+  color: var(--ivanta-paper);
+  font: 400 clamp(1.35rem, 2.55vw, 2.3rem)/1.1 Georgia, serif;
+}
+
+#portfolio-field .ivanta-scene-description {
+  margin-top: 6px;
+  color: var(--ivanta-soft);
+  font-size: .9rem;
+}
+
+#portfolio-field .ivanta-art figcaption { margin-top: 14px; }
+
+#portfolio-field .ivanta-screening[open] {
+  --theater-bar: clamp(62px, 8vh, 74px);
+  --theater-inset: clamp(12px, 2.8vh, 30px);
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: var(--theater-bar) minmax(0, 1fr);
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: #08090c;
+  overscroll-behavior: contain;
+}
+
+#portfolio-field .ivanta-screening-header {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 8px var(--orch-side);
+}
+
+#portfolio-field .ivanta-screening-header h3 { color: var(--ivanta-paper); }
+
+#portfolio-field .ivanta-screening-header button {
+  flex: none;
+  background: #16161d;
+  transition: background-color .2s;
+}
+
+#portfolio-field .ivanta-screening-header button:hover { background: #2a2930; }
+
+#portfolio-field .ivanta-screening-media {
+  display: grid;
+  min-height: 0;
+  place-items: center;
+  padding: var(--theater-inset) var(--orch-side);
+}
+
+#portfolio-field .ivanta-screening-media video {
+  width: min(100%, 1320px, calc((100dvh - var(--theater-bar) - var(--theater-inset) * 2) * 1.777778));
+  height: auto;
+  max-height: none;
+  box-shadow: 0 0 0 1px #fff6e82b, 0 15px 80px #0006;
+}
+
+@media (max-width: 650px) {
+  #portfolio-field .ivanta-world {
+    background:
+      linear-gradient(0deg, #101014 0%, #101015e6 29%, #0c0e1733 63%, transparent 79%),
+      #151925 url("/orch/assets/ivanta-case-world.webp") 57% center / cover no-repeat;
+  }
+
+  #portfolio-field .ivanta-chapter :is(.ivanta-scenes, .ivanta-art-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #portfolio-field .ivanta-screening-media { padding-inline: 12px; }
+}

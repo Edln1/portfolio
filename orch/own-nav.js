@@ -14,6 +14,7 @@ document.addEventListener('click', event => {
   const origin = event.target instanceof Element ? event.target : null;
   if (!origin || origin.closest('#portfolio-field')) return;
   const menu = origin.closest('#header-navigation-button,.navigation-mobile__button');
+  if (menu?.getAttribute('aria-label') === 'Close showreel') return;
   if (menu && index) {
     event.preventDefault();
     event.stopImmediatePropagation();
@@ -29,7 +30,7 @@ document.addEventListener('click', event => {
 }, true);
 
 
-const siteTitle = "Worlds We Built | Kenneth H // Edln";
+const siteTitle = "Worlds We Built | Studio Edln";
 function keepTitle() { if(document.title !== siteTitle) document.title = siteTitle; }
 new MutationObserver(keepTitle).observe(document.head, {childList:true,subtree:true,characterData:true});
 keepTitle();

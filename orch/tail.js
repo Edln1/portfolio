@@ -47,7 +47,7 @@ const worlds = {
     text: 'The White Loft is the first home in our social VR game. In the desktop prototype, you can walk across the double-height great room, reach the terrace through the glass garden room, and play local video on the big screen. Shared viewing and travel between worlds are part of the game’s direction.',
     url: 'https://white-loft-living-preview.edln.chatgpt.site/', link: 'Open VR prototype preview',
     media: [
-      frame('vr-expanded-runtime.webp', 'Expanded White Loft', 'Desktop prototype capture'),
+      frame('lakeside-interior-hero.webp', 'White Loft lounge', 'Desktop prototype capture'),
       frame('vr-concept.webp', 'White Loft', 'Concept art'),
       frame('vr-sofa.webp', 'From the sofa', 'Desktop prototype capture')
     ]
@@ -266,7 +266,7 @@ function size() {
 function updatePointer(event) {
   pointerX = clamp(event.clientX / width);
   pointerY = clamp(event.clientY / viewport);
-  if (inField) requestDraw();
+  if (inField && !event.target.closest?.('#commerce-gallery')) requestDraw();
 }
 
 function syncVideo() {
@@ -287,19 +287,23 @@ function syncVideo() {
 }
 
 function revealVideoCards(enabled) {
-  // The native video is the single surface for both its poster and moving frames.
-  for (const { element } of videoPlanes) {
+  // Shape the edge of one native surface as it enters the viewport.
+  for (const plane of videoPlanes) {
+    const { element } = plane;
     const top = enabled ? element.getBoundingClientRect().top : viewport;
-    const progress = clamp((viewport - top) / (viewport * .50));
+    const progress = clamp((viewport - top) / (viewport * .58));
+    if (progress === plane.revealProgress) continue;
+    plane.revealProgress = progress;
     if (progress <= 0 || progress >= 1) {
       if (element.style.clipPath) element.style.removeProperty('clip-path');
       continue;
     }
-    const amplitude = Math.sin(progress * Math.PI);
+    const depth = 32 * (1 - progress) ** 2;
+    const swell = Math.sin(progress * Math.PI);
     const edge = Array.from({ length: 25 }, (_, index) => {
       const x = index / 24;
-      const curve = Math.sin(x * Math.PI * 2.2 - progress * Math.PI * 1.3);
-      const y = amplitude * (4.4 + 3.8 * curve);
+      const curve = Math.sin((x * 2.1 - progress * 1.65) * Math.PI);
+      const y = depth + swell * (10 + 9 * curve);
       return `${(x * 100).toFixed(2)}% ${y.toFixed(2)}%`;
     });
     element.style.clipPath = `polygon(${edge.join(', ')}, 100% 100%, 0 100%)`;
@@ -347,14 +351,15 @@ function draw() {
     return;
   }
 
-  configureGraphics();
   const visibility = clamp((viewport - box.top) / (viewport * .48));
   region.style.setProperty('--orch-alpha', visibility.toFixed(3));
   const motion = isMotionOn();
   let nearest = -1;
   let best = viewport * .73;
+  let hasVisiblePlane = false;
   for (const { el,index } of planes) {
     const rect = el.getBoundingClientRect();
+    hasVisiblePlane ||= rect.bottom > 0 && rect.top < viewport;
     const distance = Math.abs(rect.top + rect.height * .49 - viewport * .50);
     if (distance < best) {
       nearest = index;
@@ -363,10 +368,15 @@ function draw() {
   }
   if (jumpTarget && performance.now() < jumpTarget.until) nearest = ids.indexOf(jumpTarget.id);
   const galleryVisible = !project.open && !guide.open;
-  revealVideoCards(galleryVisible && motion);
-  if (galleryVisible) setWorld(ids[nearest] || 'arrival');
-  if (galleryVisible) waves?.update({ motion,scroll:window.scrollY,pointerX,pointerY });
-  if (motion) requestDraw();
+  revealVideoCards(galleryVisible && motion && hasVisiblePlane);
+  if (galleryVisible) setWorld(ids[nearest] || 'arrival', false);
+  if (galleryVisible && hasVisiblePlane) {
+    configureGraphics();
+    waves?.update({ motion,scroll:window.scrollY,pointerX,pointerY });
+    if (motion) requestDraw();
+  } else {
+    waves?.disable?.();
+  }
 }
 
 function modalState() {

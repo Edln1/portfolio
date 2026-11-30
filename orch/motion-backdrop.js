@@ -32,7 +32,7 @@ function start(context, layer) {
   style.rel = 'stylesheet';
   style.href = '/orch/motion-backdrop.css';
   const noise = createNoise();
-  const paused = () => motion.matches || gallery?.dataset.motion === 'off';
+  const paused = () => motion.matches || gallery?.dataset.motion === 'off' || gallery?.hasAttribute('data-commerce-visible');
   const canDraw = () => !document.hidden && !projectDialog?.open;
   let frame = 0;
   let last = 0;
@@ -82,11 +82,10 @@ function start(context, layer) {
         const sheen = light ** 2 * (.45 + .55 * groove);
         const ink = (.27 + .73 * density) * (1 - .24 * x * x) + .21 * sheen;
         const glow = sheen * .13;
-        const warmLight = sheen * .34;
         const offset = (row * width + column) * 4;
-        data[offset] = mix(7 + ink * 24 + glow * 33, 8 + ink * 12 + warmLight * 33, galleryBlend);
-        data[offset + 1] = mix(10 + ink * 52 + glow * 20, 8 + ink * 9 + warmLight * 16, galleryBlend);
-        data[offset + 2] = mix(17 + ink * 64 + glow * 12, 10 + ink * 10 + warmLight * 12, galleryBlend);
+        data[offset] = mix(7 + ink * 24 + glow * 33, 9 + ink * 17 + glow * 26, galleryBlend);
+        data[offset + 1] = mix(10 + ink * 52 + glow * 20, 11 + ink * 20 + glow * 28, galleryBlend);
+        data[offset + 2] = mix(17 + ink * 64 + glow * 12, 15 + ink * 23 + glow * 30, galleryBlend);
         data[offset + 3] = 255;
       }
     }
@@ -138,6 +137,6 @@ function start(context, layer) {
   motion.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
   const observer = new MutationObserver(sync);
-  if (gallery) observer.observe(gallery, { attributes: true, attributeFilter: ['data-motion'] });
+  if (gallery) observer.observe(gallery, { attributes: true, attributeFilter: ['data-motion', 'data-commerce-visible'] });
   if (projectDialog) observer.observe(projectDialog, { attributes: true, attributeFilter: ['open'] });
 }

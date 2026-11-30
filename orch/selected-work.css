@@ -1,0 +1,15 @@
+#portfolio-field .project-sequence {
+  row-gap: clamp(46px, 8vh, 108px);
+  padding-block: 0 clamp(76px, 13vh, 148px);
+}
+
+@media (width > 720px) {
+  #portfolio-field .plane-synapses { margin-top: clamp(68px, 17vh, 184px); }
+  #portfolio-field .plane-stride { margin-top: calc(-1 * clamp(12px, 3vh, 36px)); }
+  #portfolio-field .plane-offlist { margin-top: clamp(42px, 9vh, 96px); }
+  #portfolio-field .plane-vr { margin-top: 0; }
+}
+
+@media (width <= 720px) {
+  #portfolio-field .project-sequence { row-gap: clamp(38px, 7vh, 68px); }
+}
