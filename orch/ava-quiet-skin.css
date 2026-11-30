@@ -104,7 +104,7 @@ html[data-our-edition] .header__navigation-button[data-v-327435f4]::before {
 }
 
 html[data-our-edition] :is(#header-logo, #loader-logo)::after {
-  content: "Studio Edln";
+  content: "Edln";
   display: grid;
   place-items: center;
   inset: 0;
@@ -117,9 +117,6 @@ html[data-our-edition] :is(#header-logo, #loader-logo)::after {
   letter-spacing: .025em;
   white-space: nowrap;
 }
-
-html[data-our-edition] #header-logo { width: 86px; }
-html[data-our-edition] #loader-logo { width: 104px; }
 
 html[data-our-edition] .studio-intro {
   width: min(100%, 1440px);
