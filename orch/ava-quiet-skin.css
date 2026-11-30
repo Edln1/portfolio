@@ -104,7 +104,7 @@ html[data-our-edition] .header__navigation-button[data-v-327435f4]::before {
 }
 
 html[data-our-edition] :is(#header-logo, #loader-logo)::after {
-  content: "EdIn";
+  content: "Edln";
   display: grid;
   place-items: center;
   inset: 0;
@@ -113,10 +113,15 @@ html[data-our-edition] :is(#header-logo, #loader-logo)::after {
   box-shadow: none;
   background: none;
   color: #e0e5ef;
-  font: 600 13px/1 Consolas, "Courier New", monospace;
+  font: 600 13px/1 Arial, sans-serif;
   letter-spacing: .025em;
   text-transform: none;
   white-space: nowrap;
+}
+
+html[data-our-edition] .hero__intro_wrapper .scene :is(.psychoactive__text, .top-text__agency),
+html[data-our-edition] :is(.navigation-mobile__button, .hero-mobile__navigation) > .text {
+  text-transform: none;
 }
 
 html[data-our-edition] .studio-intro {
