@@ -625,7 +625,11 @@ export function createWaveLayer(canvas, items = []) {
   }
   const entries = items
     .filter(item => item.element && item.media)
-    .map(item => ({ ...item, cloth: null, shown: false }));
+    .map(item => {
+      const [x] = getComputedStyle(item.media).objectPosition.split(' ');
+      const positionX = x.endsWith('%') ? Number.parseFloat(x) / 100 : .5;
+      return { ...item, positionX, cloth: null, shown: false };
+    });
   const touch = matchMedia('(pointer: coarse)');
   const locations = new Map();
   const loc = name => {
@@ -775,8 +779,9 @@ export function createWaveLayer(canvas, items = []) {
       u4('uRect', region.x, region.y, region.w, region.h);
       const mediaAspect = entry.width / entry.height;
       const frameAspect = region.w / region.h;
-      u2('uScale', Math.min(1, frameAspect / mediaAspect), Math.min(1, mediaAspect / frameAspect));
-      u2('uOffset', 0, 0);
+      const scaleX = Math.min(1, frameAspect / mediaAspect);
+      u2('uScale', scaleX, Math.min(1, mediaAspect / frameAspect));
+      u2('uOffset', (entry.positionX - .5) * (1 - scaleX), 0);
       u2('uFrame', region.w, region.h);
       u('uAlpha', 1);
       const sim = updateCloth(entry, region, pointerX, pointerY, dt, !touch.matches);

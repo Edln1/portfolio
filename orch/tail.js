@@ -215,7 +215,6 @@ const assets = '/orch/assets/';
 const planes = [...region.querySelectorAll('.project-plane')].map((el, index) => ({
   el,index,element:el.querySelector('.case-surface'),media:el.querySelector('video,img'),visible:false
 }));
-const imagePlanes = planes.filter(({ media }) => media instanceof HTMLImageElement);
 const videoPlanes = planes.filter(({ media }) => media instanceof HTMLVideoElement);
 let chosenMotion;
 try { chosenMotion = localStorage.getItem('worlds-orch-motion'); } catch {}
@@ -287,10 +286,10 @@ function syncVideo() {
 }
 
 function revealVideoCards(enabled) {
-  // Shape the edge of one native surface as it enters the viewport.
+  // Keep a native edge reveal when the shared wave renderer is unavailable.
   for (const plane of videoPlanes) {
     const { element } = plane;
-    const top = enabled ? element.getBoundingClientRect().top : viewport;
+    const top = enabled && !element.hasAttribute('data-wave-visible') ? element.getBoundingClientRect().top : viewport;
     const progress = clamp((viewport - top) / (viewport * .58));
     if (progress === plane.revealProgress) continue;
     plane.revealProgress = progress;
@@ -312,8 +311,8 @@ function revealVideoCards(enabled) {
 
 function configureGraphics() {
   if (!waveLoad) {
-    waveLoad = import('./orch-wave.js').then(({ createWaveLayer }) => {
-      waves = createWaveLayer(waveCanvas, imagePlanes);
+    waveLoad = import('./orch-wave.js?v=cover-position').then(({ createWaveLayer }) => {
+      waves = createWaveLayer(waveCanvas, planes);
       requestDraw();
     }).catch(() => {});
   }
