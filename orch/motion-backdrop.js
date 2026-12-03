@@ -106,11 +106,13 @@ function start(context, layer) {
         const light = Math.max(0, 1 - (dx * dx + dy * dy) * 4);
         const groove = noise(ox * 3.2 + 17, oy * 2.9 + 7);
         const sheen = light ** 2 * (.45 + .55 * groove);
-        const ink = (.27 + .73 * density) * (1 - .24 * x * x) + .21 * sheen;
+        const mist = (.27 + .73 * density) * (1 - .24 * x * x);
+        const ink = mist + .21 * sheen;
         const glow = sheen * .13;
         const offset = (row * width + column) * 4;
-        // Center the cloud shading on the gallery slate at the same contrast as Ink blue.
-        const slateShade = 47 * (ink - .65) + 22 * (glow - .02);
+        // Soften the brighter clouds and keep the moving light subtle in slate.
+        const slateMist = mist - .62;
+        const slateShade = 31 * slateMist / (1 + 1.8 * Math.max(0, slateMist)) + 3 * glow;
         data[offset] = mix(slate ? 24 + slateShade : 7 + ink * 24 + glow * 33, 9 + ink * 17 + glow * 26, galleryBlend);
         data[offset + 1] = mix(slate ? 31 + slateShade : 10 + ink * 52 + glow * 20, 11 + ink * 20 + glow * 28, galleryBlend);
         data[offset + 2] = mix(slate ? 39 + slateShade : 17 + ink * 64 + glow * 12, 15 + ink * 23 + glow * 30, galleryBlend);
