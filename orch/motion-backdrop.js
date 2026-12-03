@@ -85,7 +85,6 @@ function start(context, layer) {
     const viewport = Math.max(innerHeight, 1);
     const top = gallery?.getBoundingClientRect().top ?? viewport;
     const galleryBlend = smooth(unit((viewport - top) / (viewport * .86)));
-    // Use the Commerce gallery's slate edge and highlight colors for the opening.
     const slate = !blue;
     const ratio = Math.max(width / height, .79);
     const t = time * .13;
@@ -110,10 +109,11 @@ function start(context, layer) {
         const ink = (.27 + .73 * density) * (1 - .24 * x * x) + .21 * sheen;
         const glow = sheen * .13;
         const offset = (row * width + column) * 4;
-        const slateLight = unit(ink + glow);
-        data[offset] = mix(slate ? 16 + slateLight * 12 : 7 + ink * 24 + glow * 33, 9 + ink * 17 + glow * 26, galleryBlend);
-        data[offset + 1] = mix(slate ? 21 + slateLight * 15 : 10 + ink * 52 + glow * 20, 11 + ink * 20 + glow * 28, galleryBlend);
-        data[offset + 2] = mix(slate ? 27 + slateLight * 18 : 17 + ink * 64 + glow * 12, 15 + ink * 23 + glow * 30, galleryBlend);
+        // Center the cloud shading on the gallery slate at the same contrast as Ink blue.
+        const slateShade = 47 * (ink - .65) + 22 * (glow - .02);
+        data[offset] = mix(slate ? 24 + slateShade : 7 + ink * 24 + glow * 33, 9 + ink * 17 + glow * 26, galleryBlend);
+        data[offset + 1] = mix(slate ? 31 + slateShade : 10 + ink * 52 + glow * 20, 11 + ink * 20 + glow * 28, galleryBlend);
+        data[offset + 2] = mix(slate ? 39 + slateShade : 17 + ink * 64 + glow * 12, 15 + ink * 23 + glow * 30, galleryBlend);
         data[offset + 3] = 255;
       }
     }
