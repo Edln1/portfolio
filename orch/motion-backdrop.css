@@ -1,6 +1,34 @@
 html[data-motion-backdrop] #wwb-deep-space {
+  background: #141a21;
+}
+
+html[data-motion-backdrop] #wwb-deep-space[data-appearance="blue"] {
   background: #111e2b;
 }
+
+#portfolio-field .index-footer { flex-wrap: wrap; }
+
+#portfolio-field .appearance-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+}
+
+#portfolio-field .appearance-toggle::before {
+  content: '';
+  box-sizing: border-box;
+  width: 1.35rem;
+  height: .8rem;
+  border: 1px solid #9ba4af;
+  border-radius: 1rem;
+  background: radial-gradient(circle at 29% 50%, #d7dde2 0 2.5px, transparent 3px) #222a33;
+}
+
+#portfolio-field .appearance-toggle[aria-pressed="true"]::before {
+  background: radial-gradient(circle at 71% 50%, #edf4fb 0 2.5px, transparent 3px) #314e63;
+}
+
+#portfolio-field .appearance-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 html[data-motion-backdrop] #wwb-deep-space::after {
   position: absolute;
